@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media Downloader</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <h1 class="mb-4 text-center">YouTube / Instagram Downloader</h1>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Download from URL</h5>
+            <p class="text-muted">Paste a YouTube or Instagram URL and choose MP3 or MP4 output.</p>
+            <form id="urlForm">
+              <div class="mb-3">
+                <label for="mediaUrl" class="form-label">Video URL</label>
+                <input type="url" class="form-control" id="mediaUrl" placeholder="https://..." required>
+              </div>
+              <div class="mb-3">
+                <label for="outputFormat" class="form-label">Output format</label>
+                <select class="form-select" id="outputFormat">
+                  <option value="mp3">MP3</option>
+                  <option value="mp4">MP4</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Start</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Manual MP4 to MP3</h5>
+            <p class="text-muted">Upload a local MP4 file and convert it to MP3.</p>
+            <form id="uploadForm" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="mp4File" class="form-label">Select MP4 file</label>
+                <input class="form-control" type="file" id="mp4File" accept=".mp4" required>
+              </div>
+              <button type="submit" class="btn btn-success">Convert</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Task Progress</h5>
+        <div id="statusText" class="mb-2 text-muted">No active task.</div>
+        <div class="progress" style="height: 25px;">
+          <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%;">0%</div>
+        </div>
+        <div class="mt-3">
+          <a id="downloadBtn" class="btn btn-lg btn-warning d-none" href="#" download>Download File</a>
+        </div>
+        <div id="errorText" class="mt-3 text-danger fw-semibold"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

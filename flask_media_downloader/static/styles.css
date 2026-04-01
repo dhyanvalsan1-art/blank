@@ -1,0 +1,11 @@
+body {
+  min-height: 100vh;
+}
+
+.card {
+  border: 0;
+}
+
+#downloadBtn {
+  min-width: 220px;
+}
