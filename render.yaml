@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: flask-media-downloader
+    runtime: docker
+    plan: starter
+    autoDeploy: true
